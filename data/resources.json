@@ -1,0 +1,50 @@
+[
+  {
+    "id": "react-docs",
+    "title": "React Official Docs",
+    "description": "The official documentation for React.",
+    "url": "https://react.dev/",
+    "type": "article",
+    "tags": ["React", "Docs"]
+  },
+  {
+    "id": "awesome-typescript",
+    "title": "Awesome TypeScript",
+    "description": "A curated list of awesome TypeScript resources.",
+    "url": "https://github.com/semlinker/awesome-typescript",
+    "type": "repo",
+    "tags": ["TypeScript", "Awesome"]
+  },
+  {
+    "id": "css-tricks-layout",
+    "title": "CSS Tricks: Layout Guide",
+    "description": "In-depth guide to modern CSS layout techniques.",
+    "url": "https://css-tricks.com/snippets/css/complete-guide-grid/",
+    "type": "article",
+    "tags": ["CSS", "Grid", "Layout"]
+  },
+  {
+    "id": "node-best-practices",
+    "title": "Node.js Best Practices",
+    "description": "A comprehensive list of best practices for Node.js developers.",
+    "url": "https://github.com/goldbergyoni/nodebestpractices",
+    "type": "repo",
+    "tags": ["Node.js", "Best Practices"]
+  },
+  {
+    "id": "testing-jest-video",
+    "title": "Testing with Jest Crash Course",
+    "description": "A quick video walkthrough of testing fundamentals using Jest.",
+    "url": "https://www.youtube.com/watch?v=7r4xVDI2vho",
+    "type": "video",
+    "tags": ["Testing", "Jest", "JavaScript"]
+  },
+  {
+    "id": "devops-handbook",
+    "title": "The DevOps Handbook (Summary)",
+    "description": "Key takeaways and practices from the DevOps Handbook.",
+    "url": "https://itrevolution.com/product/the-devops-handbook/",
+    "type": "article",
+    "tags": ["DevOps", "CI/CD", "Culture"]
+  }
+]

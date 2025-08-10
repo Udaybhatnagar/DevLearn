@@ -1,0 +1,374 @@
+"use client"
+
+import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Menu, X } from 'lucide-react'
+import { useState } from "react"
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/resources", label: "Resources" },
+  { href: "/favorites", label: "Favorites" },
+  { href: "/contact", label: "Contact" },
+]
+
+export default function Navbar() {
+  const pathname = usePathname()
+  const router = useRouter()
+  const [open, setOpen] = useState(false)
+  const [q, setQ] = useState("")
+
+  const submitSearch = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!q.trim()) return
+    router.push(`/resources?q=${encodeURIComponent(q.trim())}`)
+    setOpen(false)
+  }
+
+  return (
+    <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-14 items-center justify-between px-4 md:px-6">
+        <div className="flex items-center gap-2">
+          <button className="md:hidden" aria-label="Toggle menu" onClick={() => setOpen((o) => !o)}>
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+          <Link href="/" className="font-semibold">
+            DevLearn
+          </Link>
+        </div>
+        <nav className="hidden md:flex items-center gap-1">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`px-3 py-2 text-sm rounded-md ${
+                pathname === l.href ? "bg-muted font-medium" : "hover:bg-muted"
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="hidden md:flex items-center gap-2">
+          <form onSubmit={submitSearch} className="flex items-center gap-2">
+            <Input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search resources..."
+              className="w-44"
+            />
+            <Button type="submit" variant="outline" size="sm">
+              Search
+            </Button>
+          </form>
+        </div>
+      </div>
+      {open && (
+        <div className="md:hidden border-t bg-background">
+          <div className="container px-4 py-3 flex flex-col gap-2">
+            <form onSubmit={submitSearch} className="flex items-center gap-2">
+              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search resources..." />
+              <Button type="submit" variant="outline" size="sm">
+                Go
+              </Button>
+            </form>
+            <div className="flex flex-col">
+              {links.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className={`px-3 py-2 rounded-md ${
+                    pathname === l.href ? "bg-muted font-medium" : "hover:bg-muted"
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  )
+}
+
+"use client"
+
+import { useEffect, useMemo, useRef, useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { motion } from "framer-motion"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+
+const phrases = ["Learn.", "Build.", "Grow."]
+
+export default function Hero() {
+  const [text, setText] = useState("")
+  const [q, setQ] = useState("")
+  const router = useRouter()
+
+  const indexRef = useRef(0)
+  const deletingRef = useRef(false)
+  const charIndexRef = useRef(0)
+  const pauseRef = useRef(0)
+  const intervalRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    function tick() {
+      const phrase = phrases[indexRef.current]
+      if (pauseRef.current > 0) {
+        pauseRef.current -= 1
+        return
+      }
+      if (!deletingRef.current) {
+        charIndexRef.current += 1
+        const next = phrase.slice(0, charIndexRef.current)
+        setText(next)
+        if (next === phrase) {
+          deletingRef.current = true
+          pauseRef.current = 12
+        }
+      } else {
+        charIndexRef.current -= 1
+        const next = phrase.slice(0, Math.max(0, charIndexRef.current))
+        setText(next)
+        if (charIndexRef.current <= 0) {
+          deletingRef.current = false
+          indexRef.current = (indexRef.current + 1) % phrases.length
+        }
+      }
+    }
+    const id = window.setInterval(tick, 90)
+    intervalRef.current = id
+    return () => {
+      if (intervalRef.current) window.clearInterval(intervalRef.current)
+    }
+  }, [])
+
+  const gradient = useMemo(
+    () =>
+      "bg-[radial-gradient(1200px_600px_at_50%_-50%,hsl(280_100%_60%/.15),transparent),radial-gradient(800px_400px_at_80%_0%,hsl(160_100%_60%/.12),transparent)]",
+    []
+  )
+
+  const onSearch = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!q.trim()) return
+    router.push(`/resources?q=${encodeURIComponent(q.trim())}`)
+  }
+
+  return (
+    <section className={`relative w-full overflow-hidden ${gradient}`}>
+      <div className="container px-4 md:px-6">
+        <div className="mx-auto flex min-h-[70dvh] max-w-3xl flex-col items-center justify-center py-16 text-center">
+          <motion.h1
+            className="text-4xl font-bold tracking-tight sm:text-6xl"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            Developer Learning Hub
+          </motion.h1>
+          <motion.p
+            className="mt-4 text-lg text-muted-foreground sm:text-xl"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.1 }}
+          >
+            Curated resources and tools to accelerate your growth.
+          </motion.p>
+
+          <motion.div
+            className="mt-6 text-3xl sm:text-5xl font-extrabold min-h-[1.2em]"
+            aria-live="polite"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.15 }}
+          >
+            {text}
+            <span className="animate-pulse">|</span>
+          </motion.div>
+
+          <motion.form
+            onSubmit={onSearch}
+            className="mt-8 flex w-full max-w-xl items-center gap-2"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            <Input
+              placeholder="Search resources (e.g., React, CSS, TypeScript)"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              aria-label="Search resources"
+            />
+            <Button type="submit">Search</Button>
+          </motion.form>
+
+          <motion.div
+            className="mt-6 flex flex-wrap items-center justify-center gap-3"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.25 }}
+          >
+            <Button variant="outline" asChild>
+              <Link href="/resources">Explore Resources</Link>
+            </Button>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+import Hero from "@/components/hero"
+import Image from "next/image"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { FolderOpenDot } from 'lucide-react'
+
+export default function Page() {
+  return (
+    <>
+      <Hero />
+      <section id="features" className="w-full py-12 md:py-20">
+        <div className="container px-4 md:px-6">
+          <div className="grid items-center gap-8 md:grid-cols-2">
+            <Image
+              src="/developer-dashboard-illustration.png"
+              width={700}
+              height={500}
+              alt="Developer dashboard illustration"
+              className="mx-auto aspect-[7/5] w-full overflow-hidden rounded-xl border bg-muted object-cover shadow"
+            />
+            <div className="space-y-4">
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Level up with curated resources</h2>
+              <p className="text-muted-foreground">
+                Actionable links, articles, videos, and repos. Save favorites and discover content faster with smart filters.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button variant="outline" asChild>
+                  <Link href="/resources">
+                    <FolderOpenDot className="mr-2 h-4 w-4" />
+                    Explore Resources
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+
+export default function Footer() {
+  return (
+    <footer className="border-t">
+      <div className="container px-4 md:px-6 py-6">
+        <p className="text-center text-sm text-muted-foreground">made by uday bhatnagar</p>
+      </div>
+    </footer>
+  )
+}
+
+"use client"
+
+import { useEffect, useMemo, useState } from "react"
+import { useFavorites } from "@/stores/use-favorites"
+import type { Resource } from "@/types"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { motion } from "framer-motion"
+
+export default function FavoritesPage() {
+  const favorites = useFavorites((s) => s.favorites)
+  const [resources, setResources] = useState<Resource[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let mounted = true
+    ;(async () => {
+      try {
+        const r = await fetch("/api/resources")
+        const resourcesData: Resource[] = await r.json()
+        if (mounted) {
+          setResources(resourcesData)
+        }
+      } finally {
+        setLoading(false)
+      }
+    })()
+    return () => {
+      mounted = false
+    }
+  }, [])
+
+  const favResources = useMemo(() => {
+    const ids = new Set(favorites.resources)
+    return resources.filter((r) => ids.has(r.id))
+  }, [favorites.resources, resources])
+
+  if (loading) {
+    return (
+      <div className="container px-4 md:px-6 py-10">
+        <div className="h-8 w-48 rounded bg-muted mb-6 animate-pulse" />
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Card key={i} className="animate-pulse">
+              <CardHeader>
+                <div className="h-6 w-1/2 bg-muted rounded" />
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="h-4 w-full bg-muted rounded" />
+                <div className="h-4 w-2/3 bg-muted rounded" />
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="container px-4 md:px-6 py-10 space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold">Your Favorites</h1>
+        <p className="text-muted-foreground">Saved developer resources.</p>
+      </div>
+
+      {favResources.length === 0 ? (
+        <p className="text-muted-foreground">No favorite resources yet.</p>
+      ) : (
+        <motion.div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          {favResources.map((r) => (
+            <Card key={r.id}>
+              <CardHeader>
+                <CardTitle>{r.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">{r.description}</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {r.tags.map((t) => (
+                    <Badge key={t} variant="outline">
+                      {t}
+                    </Badge>
+                  ))}
+                </div>
+                <Button asChild className="mt-3">
+                  <a href={r.url} target="_blank" rel="noopener noreferrer">
+                    Open
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </motion.div>
+      )}
+    </div>
+  )
+}

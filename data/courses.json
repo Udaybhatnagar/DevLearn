@@ -1,0 +1,122 @@
+[
+  {
+    "id": "react-fundamentals",
+    "title": "React Fundamentals",
+    "description": "Learn the core concepts of React including components, state, and props.",
+    "content": "This course introduces React from the ground up with practical examples and exercises.",
+    "difficulty": "Beginner",
+    "category": "Frontend",
+    "tags": ["React", "JavaScript", "UI"],
+    "image": "/placeholder.svg?height=360&width=1200",
+    "lessons": [
+      { "id": "l1", "title": "Introduction to React", "duration": "8m" },
+      { "id": "l2", "title": "JSX & Components", "duration": "14m" },
+      { "id": "l3", "title": "Props & State", "duration": "18m" }
+    ]
+  },
+  {
+    "id": "advanced-react-patterns",
+    "title": "Advanced React Patterns",
+    "description": "Composition, render props, hooks patterns, and performance optimization.",
+    "content": "Dive deeper into React with patterns and techniques used in production apps.",
+    "difficulty": "Advanced",
+    "category": "Frontend",
+    "tags": ["React", "Hooks", "Patterns", "Performance"],
+    "image": "/placeholder.svg?height=360&width=1200",
+    "lessons": [
+      { "id": "l1", "title": "Composition over Inheritance", "duration": "12m" },
+      { "id": "l2", "title": "Render Props & HOCs", "duration": "16m" },
+      { "id": "l3", "title": "Custom Hooks Patterns", "duration": "20m" }
+    ]
+  },
+  {
+    "id": "typescript-essentials",
+    "title": "TypeScript Essentials",
+    "description": "Types, interfaces, generics, and tooling for modern TypeScript.",
+    "content": "Get comfortable with TypeScript and how to use it to build safer JS applications.",
+    "difficulty": "Intermediate",
+    "category": "Language",
+    "tags": ["TypeScript", "JavaScript", "Types"],
+    "image": "/placeholder.svg?height=360&width=1200",
+    "lessons": [
+      { "id": "l1", "title": "Type System Basics", "duration": "10m" },
+      { "id": "l2", "title": "Interfaces & Generics", "duration": "17m" },
+      { "id": "l3", "title": "Tooling & Config", "duration": "12m" }
+    ]
+  },
+  {
+    "id": "css-mastery",
+    "title": "CSS Mastery",
+    "description": "Layout, flexbox, grid, responsive design, and modern CSS features.",
+    "content": "Master modern CSS with practical layouts and responsive design patterns.",
+    "difficulty": "Intermediate",
+    "category": "Frontend",
+    "tags": ["CSS", "Flexbox", "Grid", "Responsive"],
+    "image": "/placeholder.svg?height=360&width=1200",
+    "lessons": [
+      { "id": "l1", "title": "Cascade & Specificity", "duration": "9m" },
+      { "id": "l2", "title": "Flexbox Deep Dive", "duration": "19m" },
+      { "id": "l3", "title": "CSS Grid Layouts", "duration": "22m" }
+    ]
+  },
+  {
+    "id": "node-api-design",
+    "title": "Node.js API Design",
+    "description": "Design and build robust APIs with Node.js and best practices.",
+    "content": "Learn RESTful design, validation, and testing strategies for Node APIs.",
+    "difficulty": "Intermediate",
+    "category": "Backend",
+    "tags": ["Node.js", "API", "REST"],
+    "image": "/placeholder.svg?height=360&width=1200",
+    "lessons": [
+      { "id": "l1", "title": "RESTful Principles", "duration": "11m" },
+      { "id": "l2", "title": "Validation & Errors", "duration": "15m" },
+      { "id": "l3", "title": "Testing APIs", "duration": "18m" }
+    ]
+  },
+  {
+    "id": "database-fundamentals",
+    "title": "Database Fundamentals",
+    "description": "Relational vs NoSQL, indexing, and query optimization.",
+    "content": "Understand databases from first principles and practical use cases.",
+    "difficulty": "Beginner",
+    "category": "Backend",
+    "tags": ["SQL", "NoSQL", "Databases"],
+    "image": "/placeholder.svg?height=360&width=1200",
+    "lessons": [
+      { "id": "l1", "title": "Relational Basics", "duration": "10m" },
+      { "id": "l2", "title": "NoSQL Overview", "duration": "13m" },
+      { "id": "l3", "title": "Indexes & Queries", "duration": "14m" }
+    ]
+  },
+  {
+    "id": "testing-javascript",
+    "title": "Testing JavaScript",
+    "description": "Unit, integration, and E2E testing strategies with modern tooling.",
+    "content": "Write reliable tests and integrate them into your CI workflow.",
+    "difficulty": "Intermediate",
+    "category": "Tooling",
+    "tags": ["Testing", "Jest", "Playwright", "Vitest"],
+    "image": "/placeholder.svg?height=360&width=1200",
+    "lessons": [
+      { "id": "l1", "title": "Test Pyramid", "duration": "9m" },
+      { "id": "l2", "title": "Unit Testing", "duration": "14m" },
+      { "id": "l3", "title": "E2E with Playwright", "duration": "21m" }
+    ]
+  },
+  {
+    "id": "devops-introduction",
+    "title": "Introduction to DevOps",
+    "description": "CI/CD pipelines, observability, and infrastructure as code.",
+    "content": "Explore the DevOps culture and essential tooling for delivery at scale.",
+    "difficulty": "Beginner",
+    "category": "DevOps",
+    "tags": ["DevOps", "CI/CD", "Observability", "IaC"],
+    "image": "/placeholder.svg?height=360&width=1200",
+    "lessons": [
+      { "id": "l1", "title": "What is DevOps?", "duration": "8m" },
+      { "id": "l2", "title": "CI/CD Pipelines", "duration": "16m" },
+      { "id": "l3", "title": "Monitoring Basics", "duration": "15m" }
+    ]
+  }
+]
